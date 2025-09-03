@@ -1,0 +1,11 @@
+filebeat.inputs:
+  - type: filestream
+    id: zeek
+    paths: ["/zeek-logs/*/*.log"]   # matches conn.log, dns.log, etc.
+
+output.elasticsearch:
+  hosts: ["http://es-demo-es-http.zeek-demo.svc:9200"]
+  username: "elastic"
+  password: "${ELASTIC_PASSWORD}"   # env-var injected via pod spec
+setup.ilm.enabled: false
+setup.template.enabled: false
